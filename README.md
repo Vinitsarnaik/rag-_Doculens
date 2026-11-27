@@ -41,6 +41,14 @@ docker compose up --build
 
 Open the frontend at `http://localhost:8080`. The API is also available at `http://localhost:8000/docs`. Compose starts MongoDB and keeps MongoDB data, uploaded PDFs, and the downloaded embedding model in named volumes. To stop the containers while keeping data, press Ctrl+C and run `docker compose down`. To remove stored MongoDB data and PDFs as well, run `docker compose down -v`.
 
+For a frontend image hosted separately from the API (for example, Azure App Service), use the deployed API URL and the Azure Nginx configuration:
+
+```powershell
+docker build -f Dockerfile.frontend --build-arg "VITE_API_URL=https://<api-host>/api/v1" --build-arg NGINX_CONFIG=nginx.azure.conf -t <registry>.azurecr.io/rag-ui:v2 .
+```
+
+The Azure Nginx configuration serves the frontend without the Docker Compose-only `backend` proxy. Configure `FRONTEND_ORIGINS` on the API with the deployed frontend origin.
+
 A modular Retrieval-Augmented Generation (RAG) application built using Python, LangChain document processing components, Sentence Transformers, Pinecone, and the Groq API.
 
 The application loads PDF, TXT, and CSV documents, splits them into smaller chunks, generates vector embeddings, stores them in Pinecone, and retrieves relevant information to answer user questions using a Groq-powered Large Language Model.
