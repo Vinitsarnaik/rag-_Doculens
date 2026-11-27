@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      MONGODB_URI: mongodb+srv://yadnyavalkyakda04_db_user:00UfXruOys9Q28bX@cluster0.npopt4k.mongodb.net/
+      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI in .env}
       MONGODB_DATABASE: ${MONGODB_DATABASE:-rag_platform}
       UPLOAD_DIR: /app/backend/uploads
       ADMIN_EMAILS: ${ADMIN_EMAILS:-}
