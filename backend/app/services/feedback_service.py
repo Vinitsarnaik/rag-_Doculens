@@ -32,7 +32,11 @@ class FeedbackService:
             conversation = await self.conversations.find_owned(payload["conversation_id"], user_id)
             if conversation is None or conversation["document_id"] != payload["document_id"]:
                 raise not_found("Conversation not found")
-        if payload["feedback_type"] != "helpful" and not (payload.get("correction", "").strip() or payload.get("comment", "").strip()):
+        correction = payload.get("correction") or ""
+        comment = payload.get("comment") or ""
+        if payload["feedback_type"] != "helpful" and not (
+            correction.strip() or comment.strip()
+        ):
             raise bad_request("Add a correction or comment so the team can review your feedback")
         payload["feedback_type"] = payload["feedback_type"].value if hasattr(payload["feedback_type"], "value") else payload["feedback_type"]
         return await self.feedback.create(user_id, payload)
